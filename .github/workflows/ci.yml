@@ -42,5 +42,6 @@ jobs:
     - name: Preview semantic-release version
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.SEMANTIC_RELEASE_NPM_TOKEN }}
-      run: npx semantic-release --dry-run --branches=${{ steps.extract_branch.outputs.branch }}
+      # --verify-conditions false skips the npm and GitHub auth checks: this workflow is not a
+      # trusted publisher and has no npm token. The preview only needs commit analysis.
+      run: npx semantic-release@25 --dry-run --verify-conditions false --branches=${{ steps.extract_branch.outputs.branch }}
