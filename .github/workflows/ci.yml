@@ -39,6 +39,11 @@ jobs:
       shell: bash
       run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >> $GITHUB_OUTPUT
       id: extract_branch
+    # semantic-release@25 needs Node 22.14+; lint, test and build above stay on .nvmrc (18).
+    - name: Setup Node.js for release preview
+      uses: actions/setup-node@v4
+      with:
+        node-version: 24
     - name: Preview semantic-release version
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
